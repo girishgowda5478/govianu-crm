@@ -1,0 +1,239 @@
+/* ============ Date block (shared) ============ */
+.fu-date {
+  width: 46px;
+  height: 48px;
+  border-radius: 11px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1.1;
+}
+
+.fu-date-day {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.fu-date-month {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.fu-date.is-today {
+  background: var(--blue-100);
+  border-color: #c5d6f8;
+  color: var(--blue-600);
+}
+
+.fu-date.is-today .fu-date-month {
+  color: var(--blue-600);
+}
+
+.fu-date.is-overdue {
+  background: #fdecec;
+  border-color: #f6cccc;
+  color: var(--red);
+}
+
+.fu-date.is-overdue .fu-date-month {
+  color: var(--red);
+}
+
+/* ============ Toolbar & tabs ============ */
+.fu-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -4px;
+  padding: 2px 4px;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  background: var(--canvas);
+}
+
+.tab.active {
+  background: var(--navy-900);
+  color: #fff;
+}
+
+.tab-count {
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--line-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab.active .tab-count {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.tab-alert .tab-count {
+  background: #fdecec;
+  color: var(--red);
+}
+
+.fu-owner-filter {
+  width: 200px;
+}
+
+.fu-panel {
+  padding: 8px 16px 16px;
+}
+
+/* ============ Follow-up list ============ */
+.fu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fu-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.fu-item:last-child {
+  border-bottom: none;
+}
+
+.fu-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.fu-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fu-lead {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fu-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.fu-notes {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.fu-completed .fu-notes,
+.fu-cancelled .fu-notes {
+  color: var(--muted);
+}
+
+.fu-cancelled .fu-notes {
+  text-decoration: line-through;
+}
+
+.fu-meta {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  gap: 12px;
+}
+
+.fu-item.is-overdue .fu-meta {
+  color: var(--red);
+}
+
+.fu-owner {
+  color: var(--muted);
+}
+
+.fu-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.fu-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 720px) {
+  .fu-item {
+    flex-wrap: wrap;
+  }
+
+  .fu-actions {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 60px;
+  }
+
+  .fu-owner-filter {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .fu-actions {
+    padding-left: 0;
+    flex-wrap: wrap;
+  }
+}

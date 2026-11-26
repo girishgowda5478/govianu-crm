@@ -1,0 +1,210 @@
+.pipeline-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pipeline-owner {
+  width: 200px;
+}
+
+/* ============ Board ============ */
+.board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(250px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  align-items: start;
+  scroll-snap-type: x proximity;
+}
+
+.column {
+  background: #eef1f6;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  min-height: 320px;
+  scroll-snap-align: start;
+  transition: background 0.15s, border-color 0.15s;
+  border-top: 3px solid var(--stage-color);
+}
+
+.column.is-over {
+  background: color-mix(in srgb, var(--stage-color) 10%, white);
+  border-color: var(--stage-color);
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.column-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.column-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--stage-color);
+}
+
+.column-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+}
+
+.column-value {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 2px 0 12px;
+}
+
+.column-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.column-empty {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 22px 8px;
+  border: 1.5px dashed #cfd7e4;
+  border-radius: 12px;
+}
+
+/* ============ Deal card ============ */
+.deal {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--platform-color);
+  border-radius: 12px;
+  padding: 12px 12px 10px;
+  box-shadow: var(--shadow-card);
+  cursor: grab;
+}
+
+.deal:active {
+  cursor: grabbing;
+}
+
+.deal.is-dragging {
+  opacity: 0.45;
+}
+
+.deal-name {
+  font-weight: 600;
+  color: var(--ink);
+  display: block;
+}
+
+.deal-project {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.deal-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+
+.deal-platform {
+  color: color-mix(in srgb, var(--platform-color) 80%, black);
+  font-weight: 500;
+}
+
+.deal-budget {
+  font-weight: 600;
+}
+
+.deal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-2);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.deal-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.deal-owner .avatar {
+  font-size: 9px !important;
+}
+
+.deal-fu {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.deal-fu.is-today {
+  color: var(--blue-600);
+  font-weight: 500;
+}
+
+.deal-fu.is-overdue {
+  color: var(--red);
+  font-weight: 500;
+}
+
+.deal-move {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.deal-stage-select {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--canvas);
+  font-size: 12.5px;
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .board {
+    grid-auto-columns: 82%;
+  }
+
+  .pipeline-owner {
+    width: 100%;
+  }
+}

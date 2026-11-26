@@ -1,0 +1,251 @@
+/* ============ Container ============ */
+/* The table adapts to the width of its card (not the window), so it
+   behaves correctly whether or not the sidebar is showing. */
+.leads-card {
+  container: leads / inline-size;
+}
+
+@container leads (max-width: 1120px) {
+  .lead-table .col-source {
+    display: none;
+  }
+
+  .lead-table th,
+  .lead-table td {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .lead-table .cell-person {
+    min-width: 0;
+  }
+
+  .lead-table .row-actions .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ============ Filters ============ */
+.filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(130px, 1fr)) auto;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-search {
+  position: relative;
+}
+
+.filter-search .input {
+  padding-left: 36px;
+}
+
+.btn-clear {
+  height: 40px;
+}
+
+/* ============ Lead table ============ */
+.th-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+}
+
+.th-sort:hover {
+  color: var(--ink);
+}
+
+.sort-icon {
+  opacity: 0.45;
+}
+
+.sort-icon.active {
+  opacity: 1;
+  color: var(--blue-600);
+}
+
+.th-actions {
+  width: 1%;
+}
+
+.cell-phone {
+  color: var(--ink-2);
+}
+
+.cell-project {
+  font-weight: 400;
+  margin-bottom: 2px;
+  max-width: 220px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 2px;
+  justify-content: flex-end;
+}
+
+/* ============ Pagination ============ */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-controls .icon-btn {
+  border-color: var(--line);
+}
+
+.pagination-page {
+  color: var(--ink-2);
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 1200px) {
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filter-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container leads (max-width: 900px) {
+  /* Table rows become stacked cards when the card is narrow. */
+  .lead-table thead {
+    display: none;
+  }
+
+  .lead-table,
+  .lead-table tbody,
+  .lead-table tr,
+  .lead-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .lead-table tr {
+    position: relative;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lead-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .lead-table td {
+    border: none;
+    padding: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+  }
+
+  .lead-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+
+  .lead-table td[data-label='Customer'] {
+    padding: 0 96px 8px 0;
+  }
+
+  .lead-table td[data-label='Customer']::before {
+    display: none;
+  }
+
+  .lead-table td[data-label='Project'] {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .lead-table td[data-label='Project']::before {
+    margin-right: auto;
+  }
+
+  .lead-table .cell-person {
+    min-width: 0;
+  }
+
+  .lead-table td[data-label='Customer'] > .cell-person {
+    text-align: left;
+  }
+
+  .lead-table .cell-project {
+    max-width: none;
+  }
+
+  .lead-table td[data-label] > span:not(.badge),
+  .lead-table td[data-label] > a {
+    text-align: right;
+  }
+
+  .lead-table .td-actions {
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    width: auto;
+    padding: 0;
+  }
+}
+
+/* Medium-width cards: two columns of fields so the card isn't sparse. */
+@container leads (min-width: 561px) and (max-width: 900px) {
+  .lead-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
+  }
+
+  .lead-table td[data-label='Customer'] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagination {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .pagination-controls {
+    justify-content: center;
+  }
+}
